@@ -1,4 +1,8 @@
 res://addons/godot_super-wakatime/api_key_prompt.tscn::a6988a5ba43d5aa92a08f216c1db28db::1797401454::res://.godot/exported/133200997/export-cd8705cb5e2533bd79c64579ac674dae-api_key_prompt.scn
 res://addons/godot_super-wakatime/counter.tscn::7f13ad35960e259f6de719f9785ce249::1797401454::res://.godot/exported/133200997/export-4af6c9115c1c285af5925fa1ce6a526e-counter.scn
-res://Scenes/bird.tscn::66eb55257d44bd91797248fcc529aed0::1797405414::res://.godot/exported/133200997/export-fb15ff4c2c425d317a6c1bc1be24d6d1-bird.scn
-res://Scenes/main.tscn::8f4f2932062fa529dd94dbd4b606a79e::1797404169::res://.godot/exported/133200997/export-2ddd04d543d5858e7f20c9299a8b5096-main.scn
+res://Scene/bird.tscn::4a695f2abe25a251e89389dcf2493a69::1797416730::res://.godot/exported/133200997/export-ea22bf12a17040131b0e024da4191fd4-bird.scn
+res://Scene/fade.tscn::943f471a8cfd2945323b75f827afa1d2::1797416730::res://.godot/exported/133200997/export-461f2d5ee0cad0a4b189abd90fd7f3e8-fade.scn
+res://Scene/ground.tscn::35258e0e62e9bec66eb046301ec4c99f::1797419400::res://.godot/exported/133200997/export-551770d894913b18b3d889e6acef70a2-ground.scn
+res://Scene/main.tscn::75de7227b57c8aea1cfe3054637c1554::1797419111::res://.godot/exported/133200997/export-12e89150360f40f5e75c345d09a6bab0-main.scn
+res://Scene/pipe_pair.tscn::10f7571161e18d003077202a93fda853::1797418032::res://.godot/exported/133200997/export-61851c24b5987511f22cbf1df99fe88c-pipe_pair.scn
+res://Scene/UI.tscn::e43fc24c5ca1ce80d4ad58040f3e2bff::1797419733::res://.godot/exported/133200997/export-41589d5d72299a461b04b7908c369c63-UI.scn
