@@ -18,6 +18,9 @@ and an headache
 
 okay i made it in godot
 
+# Foto
+![alt text](image.png)
+
 # AI Usage
 
 about 15% mostly for quick fixes cuz i was lazy and to fix the sprite and hiotbox sizing parity
