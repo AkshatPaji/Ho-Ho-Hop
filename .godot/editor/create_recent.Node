@@ -1,3 +1,4 @@
+Sprite2D
 MarginContainer
 Button
 VBoxContainer
@@ -11,7 +12,3 @@ AnimationPlayer
 ColorRect
 Node
 VisibleOnScreenNotifier2D
-Sprite2D
-Timer
-CharacterBody2D
-Camera2D

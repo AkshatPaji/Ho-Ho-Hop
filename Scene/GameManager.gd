@@ -12,7 +12,6 @@ var game_state
 @onready var fade = $"../Fade" as Fade
 @onready var ui = $"../UI" as UI
 
-
 var points = 0
 
 func _ready():

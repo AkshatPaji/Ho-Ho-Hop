@@ -9,8 +9,10 @@ var speed = -150
 @onready var sprite1 = $Ground1/Sprite1
 @onready var sprite2 = $Ground2/Sprite2
 
+
 func _ready():
 	sprite2.global_position.x = sprite1.global_position.x + sprite1.texture.get_width()
+	
 
 func _process(delta):
 	sprite1.global_position.x += speed * delta
