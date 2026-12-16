@@ -2,18 +2,18 @@ extends CanvasLayer
 
 class_name UI
 
-@onready var points_label: Label = $MarginContainer/PointsLabel
-@onready var game_over_box: VBoxContainer = $GameOverBox
+@onready var points_label = $MarginContainer/PointsLabel
+@onready var game_over_box = $MarginContainer/GameOverBox
 
-func _ready() -> void:
-	update_points(0)
-	game_over_box.hide()
+func _ready():
+	points_label.text = "%d" % 0
+	
+func update_points(points: int):
+		points_label.text = "%d" % points
 
-func update_points(points: int) -> void:
-	points_label.text = str(points)
+func on_game_over():
+	game_over_box.visible = true
 
-func on_game_over() -> void:
-	game_over_box.show()
 
-func _on_restart_button_pressed() -> void:
+func _on_restart_button_pressed():
 	get_tree().reload_current_scene()
