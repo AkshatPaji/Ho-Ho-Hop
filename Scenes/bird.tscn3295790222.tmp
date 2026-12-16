@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bbumknx0rtnd1"]
+
+[ext_resource type="Texture2D" uid="uid://bjn7mqbj3rrm" path="res://Assets/yellowbird-midflap.png" id="1_i8bdw"]
+[ext_resource type="Script" uid="uid://bl4gn73l5e3qb" path="res://Scripts/bird.gd" id="1_mcegt"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p3ca1"]
+radius = 12.0
+height = 34.0
+
+[sub_resource type="Animation" id="Animation_mcegt"]
+resource_name = "Idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10)]
+}
+
+[sub_resource type="Animation" id="Animation_dnvpi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vl8r2"]
+_data = {
+&"Idle": SubResource("Animation_mcegt"),
+&"RESET": SubResource("Animation_dnvpi")
+}
+
+[node name="Bird" type="CharacterBody2D" unique_id=469395879]
+script = ExtResource("1_mcegt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1998797011]
+texture_filter = 1
+texture = ExtResource("1_i8bdw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611248025]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_p3ca1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1592680351]
+libraries/ = SubResource("AnimationLibrary_vl8r2")

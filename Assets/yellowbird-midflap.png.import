@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drnvfhss4cu00"
-path="res://.godot/imported/Owl.png-982b4d8eb305609f264d877b3921596f.ctex"
+uid="uid://bjn7mqbj3rrm"
+path="res://.godot/imported/yellowbird-midflap.png-fe360ba5a4638664d76a97c35ae8825f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Owl.png"
-dest_files=["res://.godot/imported/Owl.png-982b4d8eb305609f264d877b3921596f.ctex"]
+source_file="res://Assets/yellowbird-midflap.png"
+dest_files=["res://.godot/imported/yellowbird-midflap.png-fe360ba5a4638664d76a97c35ae8825f.ctex"]
 
 [params]
 

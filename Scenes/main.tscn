@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cl8s5o6vmp8q1"]
+
+[ext_resource type="PackedScene" uid="uid://bbumknx0rtnd1" path="res://Scenes/bird.tscn" id="1_jjgbg"]
+[ext_resource type="Texture2D" uid="uid://cjvna7a41qe7t" path="res://Assets/Backgorund.png" id="2_bo1nx"]
+
+[node name="Main" type="Node" unique_id=2108773242]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2062773194]
+position = Vector2(133.00003, 0)
+scale = Vector2(2.3654513, 2.3703704)
+texture = ExtResource("2_bo1nx")
+
+[node name="Bird" parent="." unique_id=469395879 instance=ExtResource("1_jjgbg")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1978895405]
