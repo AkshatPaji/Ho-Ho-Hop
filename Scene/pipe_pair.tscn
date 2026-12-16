@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://d3t62bxcdnwj"]
+
+[ext_resource type="Script" path="res://Scene/pipe_pair.gd" id="1_fgbj5"]
+[ext_resource type="Texture2D" uid="uid://cl2dutga1x0qy" path="res://Assets/Ice.png" id="2_2ddi1"]
+[ext_resource type="Texture2D" uid="uid://cdltol7uulaw2" path="res://Assets/Tree.png" id="3_xfe8r"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_2ddi1"]
+points = PackedVector2Array(135.00044, 175.49966, 118.00024, 95.499695, 98.00031, 125.499756, 83.00015, 63.499786, 59.000206, 81.49985, -6.0005703, -223.49998, -61.99987, 52.500153, -88.999916, 34.500214, -95.9997, 120.500244, -117.999825, 71.500305, -123.99955, 179.5003, -85.99949, 205.50021, 3.0005553, 220.5, 91.000496, 199.49976)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_xfe8r"]
+points = PackedVector2Array(-23.5, -196, -115.5, 162, -47.5, 222, 63.5, 219, 126.5, 150, 36.5, -195, 3.5, -220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1cady"]
+size = Vector2(20, 146)
+
+[node name="PipePair" type="Node2D" unique_id=1672137890]
+script = ExtResource("1_fgbj5")
+
+[node name="TopPipe" type="Area2D" parent="." unique_id=1595441246]
+position = Vector2(0, -300)
+rotation = -3.14159
+
+[node name="TopPipeSrpite" type="Sprite2D" parent="TopPipe" unique_id=1401066463]
+position = Vector2(0.99999523, -2.0000024)
+rotation = 3.1415927
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("2_2ddi1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPipe" unique_id=922552987]
+position = Vector2(-4.37121e-08, -1.5)
+shape = SubResource("ConvexPolygonShape2D_2ddi1")
+
+[node name="BottomPipe" type="Area2D" parent="." unique_id=1911750320]
+
+[node name="BottomPipeSprite" type="Sprite2D" parent="BottomPipe" unique_id=817738921]
+position = Vector2(5, 287)
+scale = Vector2(2.44, 2.44)
+texture = ExtResource("3_xfe8r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomPipe" unique_id=143402923]
+position = Vector2(-0.5, 285)
+shape = SubResource("ConvexPolygonShape2D_xfe8r")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1443038143]
+position = Vector2(45, 0)
+
+[node name="Scored" type="Area2D" parent="." unique_id=1322111618]
+position = Vector2(45, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scored" unique_id=1884067504]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_1cady")
+
+[connection signal="body_entered" from="TopPipe" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="BottomPipe" to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="Scored" to="." method="_on_scored_body_entered"]

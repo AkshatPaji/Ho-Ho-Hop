@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/moving_obstacle.gd" id="1_obstacle"]
+[ext_resource type="Texture2D" uid="uid://cl2dutga1x0qy" path="res://Assets/Ice.png" id="2_ice"]
+
+[sub_resource type="RectangleShape2D" id="IceCollision"]
+size = Vector2(46, 477)
+
+[sub_resource type="RectangleShape2D" id="ScoreCollision"]
+size = Vector2(20, 146)
+
+[node name="IceObstacle" type="Node2D"]
+script = ExtResource("1_obstacle")
+
+[node name="Ice" type="Area2D" parent="."]
+position = Vector2(0, -300)
+rotation = -3.14159
+
+[node name="IceSprite" type="Sprite2D" parent="Ice"]
+texture_filter = 1
+rotation = 3.1415927
+texture = ExtResource("2_ice")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ice"]
+position = Vector2(-4.37121e-08, -1.5)
+shape = SubResource("IceCollision")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-360, -660, 720, 720)
+
+[node name="Scored" type="Area2D" parent="."]
+position = Vector2(45, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scored"]
+position = Vector2(0, 5)
+shape = SubResource("ScoreCollision")
+
+[connection signal="body_entered" from="Ice" to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="Scored" to="." method="_on_scored_body_entered"]
+
+

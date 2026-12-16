@@ -2,33 +2,33 @@ extends Node2D
 
 class_name Ground
 
-signal bird_crashed()
+signal bird_crashed
 
-@export var speed: float = -150.0
+@export var speed := -150.0
 
-@onready var sprite1 = $Ground1/Sprite2D
-@onready var sprite2 = $Ground2/Sprite2D
+@onready var ground1: Area2D = $Ground1
+@onready var ground2: Area2D = $Ground2
+@onready var ground_width: float = $Ground1/Sprite1.texture.get_width()
 
-func _ready():
-	sprite2.global_position.x = sprite1.global_position.x + sprite1.texture.get_size().x
+func _ready() -> void:
+	ground2.global_position.x = ground1.global_position.x + ground_width
 
-func _process(delta):
-	sprite1.global_position.x += speed * delta
-	sprite2.global_position.x += speed * delta
+func _process(delta: float) -> void:
+	if is_zero_approx(speed):
+		return
+	ground1.global_position.x += speed * delta
+	ground2.global_position.x += speed * delta
+	if ground1.global_position.x <= -ground_width:
+		ground1.global_position.x = ground2.global_position.x + ground_width
+	if ground2.global_position.x <= -ground_width:
+		ground2.global_position.x = ground1.global_position.x + ground_width
 
-	if sprite1.global_position.x <= -sprite1.texture.get_size().x:
-		sprite1.global_position.x = sprite2.global_position.x + sprite2.texture.get_size().x
-		
-	if sprite2.global_position.x <= -sprite2.texture.get_size().x:
-		sprite2.global_position.x = sprite1.global_position.x + sprite1.texture.get_size().x
-
-func _on_body_entered(body):
+func _on_body_entered(body: Node2D) -> void:
 	if not body is Bird:
 		return
-
-	emit_signal("bird_crashed")
+	bird_crashed.emit()
 	stop()
 	body.stop()
 
-func stop():
-	speed = 0
+func stop() -> void:
+	speed = 0.0

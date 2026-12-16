@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://df6sonxgpfvy8"]
-
-[ext_resource type="Script" uid="uid://cdolk7ssbaql5" path="res://Scripts/obstacle_spawner.gd" id="1_c8vt3"]
-
-[node name="Obstacle_Spawner" type="Node" unique_id=1465070176]
-script = ExtResource("1_c8vt3")
-
-[node name="Spawn_Timer" type="Timer" parent="." unique_id=647750293]
-wait_time = 2.0
