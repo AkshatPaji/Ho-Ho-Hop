@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://7eqomlvav340"]
 
 [ext_resource type="Texture2D" uid="uid://bsuj4f86wp0je" path="res://Assets/Ground.jpg" id="1_688p1"]
-[ext_resource type="Script" uid="uid://d2he2eac6wlpo" path="res://scripts/ground.gd" id="1_oltiy"]
+[ext_resource type="Script" uid="uid://d2he2eac6wlpo" path="res://Scripts/ground.gd" id="1_oltiy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p3ca1"]
 size = Vector2(336, 31)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w343b"]
-size = Vector2(336, 32)
+size = Vector2(337, 32)
 
 [node name="Ground" type="Node2D" unique_id=312449140]
 script = ExtResource("1_oltiy")
+speed = null
 
 [node name="Ground1" type="Area2D" parent="." unique_id=1770245170]
 
@@ -30,5 +31,8 @@ position = Vector2(336, 0)
 texture = ExtResource("1_688p1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2/Sprite2D" unique_id=1711946350]
-position = Vector2(0, -40)
+position = Vector2(0.5, -41)
 shape = SubResource("RectangleShape2D_w343b")
+
+[connection signal="body_entered" from="Ground1" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Ground2" to="." method="_on_body_entered"]

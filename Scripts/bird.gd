@@ -10,13 +10,14 @@ class_name Bird
 
 var is_started = false
 var max_speed = 400.0
+var should_process_input = true
 
 func _ready():
 	velocity = Vector2.ZERO
 	animation_player.play("Idle")
 
 func _physics_process(delta):
-	if Input.is_action_just_pressed("Hop"):
+	if Input.is_action_just_pressed("Hop") && should_process_input:
 		if not is_started:
 			animation_player.play("Flap_Wings")
 			is_started = true
@@ -43,3 +44,9 @@ func rotate_bird():
 		rotation += roation_speed * deg_to_rad(1)
 	elif velocity.y < 0 && rad_to_deg(rotation) > - 30:
 		rotation += roation_speed * deg_to_rad(1)
+
+func stop():
+	animation_player.stop()
+	gravity = 0
+	velocity = Vector2.ZERO
+	should_process_input = false
